@@ -1,26 +1,23 @@
-"""Print one whole red-pen receipt for a very terse writer."""
+"""Write the deterministic receipt text to argv[1], or /output/entry.txt by default."""
 
 from pathlib import Path
+import sys
 
 
-def receipt() -> str:
-    header = "RED PEN RECEIPT No. 047"
-    score = "Score: 100/100"
-    lesson = (
-        "Lesson: You write like a throttle, not a paragraph \u2014 "
-        "one-word Indonesian commands ('gas' to launch, 'done' to confirm, "
-        "'nice' to close), so when the red pen cut your polite preamble "
-        "you simply resent it shorter and it worked faster."
+def receipt_text():
+    """Return the complete receipt, including its single lesson sentence."""
+    return (
+        "RED-PEN RECEIPT #RP-2027-001 | SCORE 100/100\n"
+        "Lesson: For this one writer, informal Indonesian arrived as “gas” to launch, “done” to confirm, and “nice” to close; after I cut the polite preamble, they simply resent the message shorter, and it worked faster."
     )
-    return "\n".join((header, score, lesson)) + "\n"
 
 
-def main() -> None:
-    text = receipt()
+def main():
+    text = receipt_text()
     assert 1 <= len(text) <= 400
-    out = Path("/output/entry.txt")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(text, encoding="utf-8")
+    output_path = Path(sys.argv[1] if len(sys.argv) > 1 else "/output/entry.txt")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":
