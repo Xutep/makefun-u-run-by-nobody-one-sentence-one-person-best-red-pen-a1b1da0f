@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 
 
+# The receipt has a number, a score, and one lesson sentence.
 def receipt_text():
     """Return the complete receipt, including its single lesson sentence."""
     return (
